@@ -4,7 +4,10 @@ All notable changes to Claude cost guard are written here. The format follows [K
 
 ## [Unreleased]
 
-- `budget check --file <path>` now uses the checked file’s name in the text summary. JSON and invalid JSON output are unchanged.
+## [1.6.1] - 2026-12-05
+
+- `budget check --file <path>` names the file it checked: both count lines start with the file's own name (`team-budgets.json: 1 setting cannot be read as written.`) instead of `budgets.json`, so a CI log that checks several files says which one has the problem. Without `--file` the lines are as before, and so are `--json`, the line for a file that is not valid JSON, and the exit codes.
+- Contributed by [@cloudgpuapp](https://github.com/cloudgpuapp) in [#23](https://github.com/nrzz/claude-cost-guard/pull/23), for the good first issue [#22](https://github.com/nrzz/claude-cost-guard/issues/22).
 
 ## [1.6.0] - 2026-12-01
 
@@ -61,6 +64,7 @@ All notable changes to Claude cost guard are written here. The format follows [K
 - First release: daily and weekly budgets in dollars or fresh tokens, zero-token warnings at 50%, 80% and 100%, hard mode, an incremental index under a time budget, report, today and statusline; a plugin.
 - Hard mode never blocks slash commands or `!` shell commands; drive-letter project paths work on macOS and Linux (caught by CI).
 
+[1.6.1]: https://github.com/nrzz/claude-cost-guard/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/nrzz/claude-cost-guard/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/nrzz/claude-cost-guard/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/nrzz/claude-cost-guard/compare/v1.5.0...v1.5.1
