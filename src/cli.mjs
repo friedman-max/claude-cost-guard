@@ -297,6 +297,7 @@ function cmdBudget(args, ctx) {
     ctx.io.out(`Note: the file was saved just now without ${fileNotes.length === 1 ? "that setting" : "those settings"}.`);
   };
   if (sub === "check") {
+    const name = path.basename(file);
     const entries = entriesOf(b);
     const problems = b.problems.map(({ at, text }) => ({ at, text }));
     if (args.json) {
@@ -311,9 +312,9 @@ function cmdBudget(args, ctx) {
       ctx.io.out(`${file} is not valid JSON, so no budget is in force. Fix it, or delete it to start again.`);
     } else if (!problems.length) {
       if (!fs.existsSync(file)) ctx.io.out("No budgets set.");
-      else ctx.io.out(`budgets.json: every setting is read as written (${entries.length} ${entries.length === 1 ? "budget" : "budgets"}).`);
+      else ctx.io.out(`${name}: every setting is read as written (${entries.length} ${entries.length === 1 ? "budget" : "budgets"}).`);
     } else {
-      ctx.io.out(`budgets.json: ${problems.length} setting${problems.length === 1 ? "" : "s"} cannot be read as written.`);
+      ctx.io.out(`${name}: ${problems.length} setting${problems.length === 1 ? "" : "s"} cannot be read as written.`);
       for (const problem of problems) ctx.io.out(`  ${problem.text}`);
     }
     return b.invalid || problems.length ? 1 : 0;
